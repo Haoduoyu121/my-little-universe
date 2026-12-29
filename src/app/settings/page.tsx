@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
   AlertTriangle,
@@ -32,6 +33,7 @@ import { db } from "@/lib/db";
 import { getStorageEstimate } from "@/lib/assets";
 import { THEME_LIST, BLOCK_FONT_OPTIONS } from "@/lib/themes";
 import { clearAllLocalData } from "@/lib/repository";
+import { withBasePath } from "@/lib/basePath";
 import { exportFullBackup, importFullBackup } from "@/lib/export/backup";
 import type { AppThemeId } from "@/lib/types";
 import { cn, formatBytes } from "@/lib/utils";
@@ -152,7 +154,7 @@ export default function SettingsPage() {
       const result = await importFullBackup(pendingRestoreFile);
       setPendingRestoreFile(null);
       toast(`备份已恢复：${result.projects} 个作品、${result.assets} 个素材。页面即将刷新。`);
-      window.setTimeout(() => window.location.assign("/"), 600);
+      window.setTimeout(() => window.location.assign(withBasePath("/")), 600);
     } catch (error) {
       setBusy(null);
       toast(error instanceof Error ? error.message : "恢复备份失败。", "error");
@@ -164,7 +166,7 @@ export default function SettingsPage() {
     try {
       await clearAllLocalData();
       toast("本地数据已清除。页面即将刷新。");
-      window.setTimeout(() => window.location.assign("/"), 500);
+      window.setTimeout(() => window.location.assign(withBasePath("/")), 500);
     } catch (error) {
       setBusy(null);
       setClearOpen(false);
@@ -648,7 +650,7 @@ export default function SettingsPage() {
               </div>
 
               <p className="mt-4 text-[10px] leading-relaxed text-[var(--faint)]">
-                小提示：导入单个项目请前往 <a className="underline underline-offset-2 hover:text-[var(--ink)]" href="/projects">My Projects</a>，
+                小提示：导入单个项目请前往 <Link className="underline underline-offset-2 hover:text-[var(--ink)]" href="/projects">My Projects</Link>，
                 在书架页面选择「导入备份」。项目 ZIP 与完整备份是两种不同的文件，请按对应入口导入。
               </p>
             </SettingsSection>

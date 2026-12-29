@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ChevronLeft,
@@ -16,14 +16,14 @@ import { ScaledPublication } from "@/components/editor/ScaledPublication";
 import { Modal } from "@/components/ui/Modal";
 import { EmptyState, LoadingBlock } from "@/components/ui/EmptyState";
 import { getProjectBundle } from "@/lib/repository";
+import { studioHref } from "@/lib/routes";
 import { getTheme } from "@/lib/themes";
 import type { PageRecord, ProjectBundle } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { PAGE_KIND_LABELS } from "@/lib/kinds";
 
-export default function PreviewPage() {
-  const params = useParams<{ projectId: string }>();
-  const projectId = params?.projectId ?? "";
+export default function PreviewClient() {
+  const projectId = useSearchParams().get("project") ?? "";
   const [bundle, setBundle] = useState<ProjectBundle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -146,7 +146,7 @@ export default function PreviewPage() {
           title="这本作品还没有可见页面"
           description="回到编辑器，显示或添加一个页面后再来预览。"
           action={
-            <Link href={`/studio/${projectId}`} className="btn btn-primary">
+            <Link href={studioHref(projectId)} className="btn btn-primary">
               <ArrowLeft className="h-4 w-4" /> 返回编辑
             </Link>
           }
@@ -166,7 +166,7 @@ export default function PreviewPage() {
     >
       <header className="preview-header preview-topbar flex shrink-0 items-center gap-3 px-4 sm:px-6">
         <Link
-          href={`/studio/${projectId}`}
+          href={studioHref(projectId)}
           className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-2 text-[11.5px] font-semibold text-[#352c25] backdrop-blur transition hover:bg-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />

@@ -222,6 +222,9 @@ export interface BlockStyle {
   align?: "left" | "center" | "right";
   fontFamily?: string;
   fontSize?: number;
+  /** Q&A text can be sized separately from the module-level fallback. */
+  qaQuestionFontSize?: number;
+  qaAnswerFontSize?: number;
   color?: string;
   background?: string;
   accent?: string;

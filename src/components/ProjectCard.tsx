@@ -7,6 +7,7 @@ import { IconButton } from "./ui/Button";
 import { getKind } from "@/lib/kinds";
 import { getTheme } from "@/lib/themes";
 import type { Project } from "@/lib/types";
+import { studioHref } from "@/lib/routes";
 import { formatRelativeTime } from "@/lib/utils";
 
 interface ProjectCardProps {
@@ -34,7 +35,7 @@ export function ProjectCard({
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[var(--line)] bg-[var(--surface)] shadow-[0_20px_55px_-42px_var(--shadow-color)] transition duration-300 hover:-translate-y-1 hover:shadow-soft">
       <div className="p-2.5 pb-0">
         <Link
-          href={`/studio/${project.id}`}
+          href={studioHref(project.id)}
           className="block overflow-hidden rounded-[20px] focus-visible:outline-offset-4"
           aria-label={`打开作品：${project.title}`}
         >
@@ -56,7 +57,7 @@ export function ProjectCard({
             {formatRelativeTime(project.updatedAt)}
           </span>
         </div>
-        <Link href={`/studio/${project.id}`} className="focus-visible:outline-offset-2">
+        <Link href={studioHref(project.id)} className="focus-visible:outline-offset-2">
           <h3 className="line-clamp-2 font-display text-[22px] font-semibold leading-[1.16] tracking-tight text-[var(--ink)] decoration-[var(--accent)] decoration-2 underline-offset-4 group-hover:underline">
             {project.title}
           </h3>
@@ -64,7 +65,7 @@ export function ProjectCard({
         <p className="line-clamp-2 text-[12px] leading-relaxed text-[var(--muted)]">{description}</p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
           <Link
-            href={`/studio/${project.id}`}
+            href={studioHref(project.id)}
             className="text-[12px] font-semibold text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 transition hover:decoration-[var(--ink)]"
           >
             继续创作 <span className="ml-0.5">→</span>

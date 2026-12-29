@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
+import { withBasePath } from "@/lib/basePath";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -55,7 +55,6 @@ function detectIOS(): boolean {
 }
 
 export function PwaProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname() ?? "/";
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [standalone, setStandalone] = useState(false);
@@ -95,7 +94,7 @@ export function PwaProvider({ children }: { children: ReactNode }) {
       navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
       if (process.env.NODE_ENV === "production") {
         navigator.serviceWorker
-          .register("/sw.js", { scope: "/", updateViaCache: "none" })
+          .register(withBasePath("/sw.js"), { updateViaCache: "none" })
           .then(() => navigator.serviceWorker.ready)
           .then(() => {
             setOfflineReady(true);
@@ -130,39 +129,6 @@ export function PwaProvider({ children }: { children: ReactNode }) {
     setInstallPrompt(null);
     return choice.outcome;
   }, [installPrompt]);
-
-  /*
-   * An App Router client navigation normally fetches only the RSC payload,
-   * not the document HTML. When the user opens a project without a full
-   * reload, warm that project's HTML document once so a later offline launch
-   * can still load the editor for it. The service worker caches the response.
-   */
-  useEffect(() => {
-    if (process.env.NODE_ENV !== "production") return;
-    if (!pathname.startsWith("/studio/") && !pathname.startsWith("/preview/")) return;
-    if (!("serviceWorker" in navigator)) return;
-    let cancelled = false;
-    const timer = window.setTimeout(() => {
-      if (cancelled) return;
-      navigator.serviceWorker
-        .getRegistration()
-        .then((registration) => {
-          if (cancelled || !registration?.active) return;
-          return fetch(window.location.href, {
-            method: "GET",
-            headers: { Accept: "text/html" },
-            cache: "no-store",
-          });
-        })
-        .catch(() => {
-          // The live page already works; document warming is best-effort.
-        });
-    }, 2200);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [pathname]);
 
   const value = useMemo<PwaContextValue>(
     () => ({

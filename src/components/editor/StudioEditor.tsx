@@ -65,6 +65,7 @@ import type {
   ProjectBundle,
   ThemeId,
 } from "@/lib/types";
+import { previewHref } from "@/lib/routes";
 import { cn, uid } from "@/lib/utils";
 
 type SaveStatus = "saved" | "saving" | "unsaved" | "error";
@@ -1068,7 +1069,7 @@ export function StudioEditor({ projectId }: { projectId: string }) {
       toast("还有更改没有成功保存，请稍后重试。", "error");
       return;
     }
-    router.push(`/preview/${projectId}${selectedPage ? `?page=${selectedPage.id}` : ""}`);
+    router.push(previewHref(projectId, selectedPage?.id));
   };
 
   /* ---------------------------------------------------------------------- */

@@ -23,6 +23,7 @@ import { useToast } from "@/components/providers/AppProviders";
 import { db } from "@/lib/db";
 import { deleteProject, duplicateProject } from "@/lib/repository";
 import { importProjectZip } from "@/lib/export/backup";
+import { studioHref } from "@/lib/routes";
 import { getKind } from "@/lib/kinds";
 import type { Project } from "@/lib/types";
 
@@ -127,7 +128,7 @@ export default function ProjectsClient() {
     try {
       const result = await importProjectZip(file);
       toast(`已导入「${result.title}」，包含 ${result.importedAssets} 个素材。`);
-      router.push(`/studio/${result.projectId}`);
+      router.push(studioHref(result.projectId));
     } catch (error) {
       const message = error instanceof Error ? error.message : "导入失败。";
       setImportError(message);

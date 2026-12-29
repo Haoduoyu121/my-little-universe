@@ -968,6 +968,9 @@ export function BlockInspector({
           </span>
         </summary>
         <div className="space-y-3 pt-3">
+          <p className="text-[10px] leading-relaxed text-[var(--faint)]">
+            这些样式仅作用于当前模块；文字字号只改变模块里的主要文字，不会自动添加或修改底色。
+          </p>
           <SwitchRow
             checked={style.positionMode === "free"}
             onChange={toggleFreePosition}
@@ -1052,7 +1055,44 @@ export function BlockInspector({
               allowAuto
               autoLabel="跟随主题"
               onChange={(fontSize) => updateStyle({ fontSize })}
+              hint="作用于当前模块的主要文字，不会添加模块底色。"
             />
+            {block.type === "qa" && (
+              <div className="space-y-3 border-l-2 border-[var(--line)] pl-3">
+                <div>
+                  <p className="field-label mb-0">问答文字</p>
+                  <p className="field-hint">
+                    问题和回答可分别调整；留空时跟随上方字号。只改变文字，不改变模块或页面背景。
+                  </p>
+                </div>
+                <NumberSliderField
+                  label="问题字号"
+                  value={style.qaQuestionFontSize}
+                  fallback={style.fontSize ?? 18}
+                  min={8}
+                  max={160}
+                  step={1}
+                  unit="px"
+                  presets={FONT_SIZE_PRESETS}
+                  allowAuto
+                  autoLabel={style.fontSize ? "跟随字号" : "默认"}
+                  onChange={(qaQuestionFontSize) => updateStyle({ qaQuestionFontSize })}
+                />
+                <NumberSliderField
+                  label="回答字号"
+                  value={style.qaAnswerFontSize}
+                  fallback={style.fontSize ?? 13}
+                  min={8}
+                  max={160}
+                  step={1}
+                  unit="px"
+                  presets={FONT_SIZE_PRESETS}
+                  allowAuto
+                  autoLabel={style.fontSize ? "跟随字号" : "默认"}
+                  onChange={(qaAnswerFontSize) => updateStyle({ qaAnswerFontSize })}
+                />
+              </div>
+            )}
             <NumberSliderField
               label="旋转"
               value={style.rotate}

@@ -21,6 +21,7 @@ import { useSettings, useToast } from "@/components/providers/AppProviders";
 import { PROJECT_KINDS, getKind, type KindDefinition } from "@/lib/kinds";
 import { THEME_LIST, getTheme } from "@/lib/themes";
 import { createProject } from "@/lib/repository";
+import { studioHref } from "@/lib/routes";
 import type { ProjectKind, ThemeId } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +95,7 @@ export function CreateProjectDialog({
       });
       toast("新作品已创建，开始写你们的故事吧。");
       onClose();
-      router.push(`/studio/${bundle.project.id}`);
+      router.push(studioHref(bundle.project.id));
     } catch (error) {
       setCreating(false);
       toast(error instanceof Error ? error.message : "创建作品失败，请稍后重试。", "error");

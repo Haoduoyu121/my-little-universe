@@ -31,6 +31,7 @@ import { PROJECT_KINDS } from "@/lib/kinds";
 import type { Project, ProjectKind } from "@/lib/types";
 import { formatRelativeTime } from "@/lib/utils";
 import { getKind } from "@/lib/kinds";
+import { studioHref } from "@/lib/routes";
 
 function SectionHead({
   eyebrow,
@@ -64,7 +65,7 @@ function CompactProjectRow({ project, index }: { project: Project; index: number
   const kind = getKind(project.projectKind);
   return (
     <Link
-      href={`/studio/${project.id}`}
+      href={studioHref(project.id)}
       className="group flex items-center gap-3 rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface)] p-2.5 pr-4 transition duration-200 hover:-translate-y-0.5 hover:border-[var(--line)] hover:shadow-soft sm:gap-4"
     >
       <span className="hidden w-7 shrink-0 text-center font-mono text-[10px] tracking-[0.1em] text-[var(--faint)] sm:block">

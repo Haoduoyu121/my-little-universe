@@ -10,6 +10,8 @@
 - 所有作品、图片、字体、音乐、历史版本都只保存在当前浏览器的 IndexedDB 里
 - 没有任何第三方数据上报
 
+**在线版本（GitHub Pages）：** <https://haoduoyu121.github.io/my-little-universe/>
+
 ![MY LITTLE UNIVERSE 首页](docs/screenshots/home.png)
 
 ---
@@ -46,7 +48,29 @@ npm run lint        # ESLint 检查
 
 ## 部署
 
-### Vercel（推荐）
+### GitHub Pages（当前在线版本）
+
+**在线地址：** <https://haoduoyu121.github.io/my-little-universe/>
+
+仓库包含 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)。每次 push 到 `main` 时，工作流会：
+
+1. 使用 Node 20 执行 `npm ci`；
+2. 以 `GITHUB_PAGES=true` 执行 `next build`，生成 `out/` 静态导出；
+3. 上传并用 GitHub Pages Actions 部署。
+
+GitHub Pages 的 Source 需要设置为 **GitHub Actions**。仓库已经按此配置，静态站点部署在 `/my-little-universe/` 子路径下。
+
+GitHub Pages 是纯静态托管，因此构建时会自动进行以下适配：
+
+- `basePath` 为 `/my-little-universe`，Next 资源自动带上同一前缀，`trailingSlash: true`；
+- 编辑器与预览改为静态查询路由：`/studio/?project=<id>` 与 `/preview/?project=<id>&page=<pageId>`；
+- 页面输出为目录形式的 `index.html`，并额外缓存 Next 的 RSC `index.txt`；
+- `manifest.webmanifest` 使用相对 URL，Service Worker 从自身位置推导作用域，模板字体由 `layout.tsx` 按 `basePath` 输出；
+- 浏览器安装与离线缓存都在 `/my-little-universe/` 作用域内工作。
+
+本地普通 `npm run build` 仍然使用 Next.js 服务器模式，不受 GitHub Pages 构建逻辑影响。
+
+### Vercel（可选）
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FHaoduoyu121%2Fmy-little-universe)
 
@@ -56,9 +80,15 @@ npm run lint        # ESLint 检查
 
 部署后会得到 `https://<project>.vercel.app`。Vercel 默认提供 HTTPS，PWA、Service Worker 和离线缓存都会自动生效。每个访问者的作品、图片与设置仍然只保存在各自浏览器的 IndexedDB 里，不会上传到服务器，也不会在不同设备之间同步。
 
-### GitHub Pages
+### 功能卡片（3:4）
 
-当前版本包含 `/studio/[projectId]` 与 `/preview/[projectId]` 这两个 Next.js 动态路由，**不能直接原样部署到 GitHub Pages 的纯静态托管**。如果必须使用 GitHub Pages，需要先改成静态导出 + 客户端路由，再适配 `basePath`、PWA manifest 与 Service Worker 路径。
+`docs/social/` 内有五张 1080 × 1440 的就绪版功能卡片，按 01 → 05 的顺序可以直接发布：
+
+- [01 总览 / 品牌数据](docs/social/01-overview.png)
+- [02 统一编辑器](docs/social/02-editor.png)
+- [03 图片工具与自由排版](docs/social/03-image-studio.png)
+- [04 PWA 与 100vh](docs/social/04-pwa.png)
+- [05 本地优先与导出备份](docs/social/05-local-first.png)
 
 ---
 
@@ -84,6 +114,8 @@ npm run lint        # ESLint 检查
 - 页面：添加、复制、删除、重命名、排序、隐藏、设置封面、背景色/图片、字体、标题/正文/强调色、宽度、最小高度、内边距、圆角、阴影、边框、间距、信纸样式、时间线展示形式
 - **34 种内容模块**：标题、副标题、正文、引用、日期、数字、标签、手写、单图、双图、图片网格、相册、Polaroid、图文、资料卡、数据统计、问答卡、标签列表、时间线事件、纪念日卡片、排行榜、评分卡、分割线、贴纸、背景图案、邮票、胶带、爱心、星星、自定义 SVG、信件、自动目录、音乐、自定义模块
 - 模块支持：添加、删除、复制、上移/下移、隐藏、改标题、改内容与独立样式（对齐、字体、字号、颜色、背景、宽度、旋转、不透明度、内边距、圆角、斜体、大写）
+- **字号真正作用于模块文字**：字号控件只影响当前模块的主要文字（问答、资料、榜单、评分、标签、说明、图片说明、信件、目录、音乐名、自定义文本等），不会自动添加或修改模块底色
+- **问答独立字号**：问答模块额外提供「问题字号」和「回答字号」；留空时跟随模块字号，再留空时使用当前主题默认值。问题和回答分别生效，不会改变 Q&A 卡片或页面背景
 - **直接翻页**：画布顶部固定显示上一页 / 下一页按钮和 `PAGE 01 / 08` 指示；焦点不在输入框、下拉框、滑块，且没有打开对话框时，按 `←` / `→` 也能直接翻转页面
 - **图片自动识别**：上传或选择图片时读取自然像素尺寸并存入素材元数据；旧素材在首次显示时自动补齐。编辑器显示原图尺寸与比例，主图 / 首张图可以自动适配原图比例
 - **图片尺寸预设**：1:1、4:5、3:4、2:3、4:3、3:2、16:9、9:16；显示宽度提供 1/4、1/3、1/2、2/3、3/4、满宽等预设，同时支持滑块与精确数字输入
@@ -98,6 +130,8 @@ npm run lint        # ESLint 检查
 ![裁剪与取景](docs/screenshots/crop-dialog.png)
 
 ![自由定位、旋转与数字滑块](docs/screenshots/free-layout.png)
+
+![问答模块问题字号与回答字号相互独立](docs/screenshots/qa-typography.png)
 
 ### 视觉主题
 
@@ -128,7 +162,7 @@ npm run lint        # ESLint 检查
 
 ### 预览与导出
 
-独立预览路由 `/preview/[projectId]`：
+独立预览路由 `/preview/?project=<id>`：
 
 - 上一页 / 下一页、键盘左右键、页面目录、全屏、返回编辑
 - 只显示可见页面，隐藏页面不会出现
@@ -140,11 +174,13 @@ npm run lint        # ESLint 检查
 |---|---|
 | **PNG / JPG** | 当前页或全部页面，1x / 2x / 3x（可在设置里默认 2x–4x）；全部页面自动 ZIP 打包 |
 | **PDF** | 按页面顺序与比例合成多页 PDF；使用高清页面渲染保证字体与效果 |
-| **HTML** | 独立离线阅读器：图片、字体、音乐全部内嵌，支持翻页、键盘操作与全屏 |
+| **HTML** | 全屏竖向滚动离线阅读器：页面铺满窗口宽度、连续上下排列，内容超出页面即自然上下滚动；图片、字体、音乐全部内嵌；右下角提供全屏切换（也可按 `F`），不再有翻页栏和灰色衬底 |
 | **ZIP 项目备份** | `project.json` + `assets/images`、`assets/fonts`、`assets/music`，可完整恢复 |
 | **JSON** | 只包含内容数据（不含素材文件） |
 
 导出的 PNG / JPG / PDF 与离线 HTML 会按照当前裁剪、旋转和自由位置渲染；项目 ZIP 备份会保留图片尺寸、裁剪、自由位置与页面最小高度等新字段。
+
+HTML 导出会把每个可见页面按窗口宽度缩放后连续排列：页面之间没有灰色背景或分页栏；页面比屏幕高时直接上下滚动。背景使用当前视觉主题的纸张/背景层，全屏按钮固定在右下角。
 
 HTML 读者页截图：
 
@@ -153,8 +189,8 @@ HTML 读者页截图：
 ### PWA / 安装到主屏幕
 
 - **完整 Web App Manifest**：`standalone` 独立显示、主题色、192 / 512 图标、maskable 图标、Apple Touch Icon、iOS 独立模式 meta、应用快捷方式
-- **Service Worker 离线外壳**：生产构建中注册。预缓存首页、Projects、Templates、Assets、Settings 及页面所需静态资源；字体、图标和离线兜底页也会缓存
-- **离线可继续使用**：访问过的作品页面会缓存 HTML 与 RSC，断网后仍可打开和编辑；离线状态下点击已有作品也会继续进入编辑器。未缓存的路由会显示 `/offline.html`
+- **Service Worker 离线外壳**：生产构建中注册。预缓存首页、Projects、Templates、Assets、Settings、Studio 与 Preview 的静态外壳、对应 RSC `index.txt`、字体、图标、manifest 和离线兜底页
+- **离线可继续使用**：Studio / Preview 是静态查询路由，项目数据全部来自 IndexedDB；断网后可以直接重载当前作品、从书架点击作品进入编辑器、在 Studio 与 Preview 之间切换。未缓存的路由会显示 `/offline.html`
 - **安装入口**：Chrome / Edge 提供安装 prompt 时，顶部导航会出现 **Install**；Settings 的「安装到主屏幕」里会显示安装按钮、iOS Safari 的添加步骤与离线缓存状态
 - **PWA 外壳统一 100vh**：`html`、`body`、`#app-shell`、`.app-frame`、`.app-scroll`、`.home-root` 使用 `100vh`；页面内容在 `.app-scroll` 中滚动，壁纸留在固定的 100vh 外层并使用 `background-size: cover`
 - **不再混用 `100dvh`**：Studio、Preview、AppProviders、Loading / Error 状态和移动端底部面板全部使用 `100vh`；也不再依赖固定 `body`
@@ -228,8 +264,8 @@ src/
     templates/                  六种内容结构与五套主题
     assets/                     素材库
     settings/                   设置、备份与恢复
-    studio/[projectId]/         Document Editor
-    preview/[projectId]/        独立预览
+    studio/page.tsx + StudioClient.tsx     Document Editor（静态查询路由）
+    preview/page.tsx + PreviewClient.tsx   独立预览（静态查询路由）
     error.tsx / not-found.tsx
   components/
     AppFrame.tsx                导航与页脚
@@ -252,6 +288,8 @@ src/
     dates.ts                    日期与纪念日计算
     export/                     images / pdf / html / backup / fonts / stage
     svg.ts                      SVG 白名单清洗
+    basePath.ts                 GitHub Pages basePath 辅助
+    routes.ts                   Studio / Preview 查询路由
 public/
   manifest.webmanifest          PWA manifest（standalone、图标、快捷方式）
   sw.js                         Service Worker（预缓存 + 离线兜底）
@@ -307,6 +345,12 @@ public/
     - 刷新后自动保存的数据仍在；预览、PNG 导出与离线 HTML 渲染正确
     - 项目 ZIP 在全新浏览器配置中导入后，图片尺寸、裁剪、自由位置、宽度、旋转、页面最小高度均保留
     - 移动端 430 × 900：画布翻页按钮、自由定位手柄与底部编辑面板可用，页面无横向溢出
+  - 模块文字与 HTML 导出专项验证（Playwright + 本机 Chrome，生产构建）：
+    - 关系档案的问答模块：问题字号设为 32、回答字号设为 24 后，问题与回答文字分别变为 32px / 24px；重新打开页面仍保留
+    - 调整字号前后，模块 `style.background` 保持为空、`getComputedStyle(block).backgroundColor` 仍为透明，Q&A 卡片背景未被改动
+    - 导出的 HTML：7 页全部连续排列，每个 `.pub-page` 宽度等于窗口宽度；页面高度之和大于视口，`document.documentElement.scrollHeight` 为 15293px，滚动后 `scrollY` 变为 14293px
+    - HTML 中不再包含页面切换栏；保留右下角固定全屏按钮，点击后进入全屏；移动端 390 × 844 无横向溢出
+    - HTML 导出侧复现了问答字号 32px / 24px；正文使用当前主题背景，没有旧版灰米色外衬底
   - PWA / 100vh 专项验证（Playwright + 本机 Chrome，生产构建）：
     - Chrome DevTools Protocol 的 `Page.getInstallabilityErrors` 为空；manifest 无解析错误；顶部 Install 按钮在浏览器提供安装 prompt 时出现
     - Service Worker 控制页面，核心路由、字体、图标、manifest 与 offline 页面已预缓存
@@ -332,7 +376,7 @@ public/
 - **多图组合**：双图 / 网格 / 相册共用一个画框比例，整体作为一个模块移动；组合里的每张图片可以在各自的取景对话框里单独调整焦点与缩放。需要每张图片独立拖动时，请使用单张图片模块分别添加。
 - **自由定位**：模块脱离排版流，不参与页面内容高度计算；如果图片需要摆到页面更下方，请在「页面设置 → 版式与尺寸」里调高页面最小高度。位置用页面百分比存储，因此换设备或缩放页面时保持相对位置。
 - **PWA 外壳高度**：外层统一用 `100vh`，主要针对添加到主屏幕后的 standalone 模式；普通 Safari 标签页的地址栏 / 工具栏仍可能改变视觉可视区，这是本次按“优先修复 iOS PWA 底部白边”的取舍。
-- **离线范围**：Service Worker 预缓存核心页面；每个作品页面在访问时缓存文档与 RSC。首次访问前没有缓存的作品仍需要联网一次。Service Worker 仅在 `npm run build && npm start` 的生产构建中注册。
+- **离线范围**：核心页面以及 Studio / Preview 的静态外壳与 RSC 查询外壳都会预缓存，项目数据从 IndexedDB 读取，因此已经在本机的作品在首次打开应用后即可离线进入。Service Worker 会在常规生产构建和 GitHub Pages 静态构建中注册；开发模式不注册。
 - **iframe**：本应用内部不使用 iframe。如果未来把应用嵌入外部 iframe，请让 iframe 宿主容器也使用 `100vh`，并保留本应用根节点的 100vh 高度。
 - **v1.0 未包含**：云同步、账号体系、多人协作、原生移动 App、用户自定义模板保存与云端 AI 功能。`templates` 表已为后续扩展准备好。
 - 图片导出分辨率由 1x / 2x / 3x 选择决定；页面比例来自页面样式本身，不做额外裁剪。

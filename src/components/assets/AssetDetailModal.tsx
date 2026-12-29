@@ -9,6 +9,7 @@ import { AssetPreview } from "@/components/publication/AssetImage";
 import { useAsset } from "@/hooks/useAsset";
 import { ASSET_CATEGORY_LABELS } from "@/lib/assets";
 import { userFontFamily } from "@/lib/themes";
+import { studioHref } from "@/lib/routes";
 import type { AssetCategory, AssetRecord } from "@/lib/types";
 import { formatBytes, formatDateTime } from "@/lib/utils";
 
@@ -224,7 +225,7 @@ export function AssetDetailModal({
                 {usage.slice(0, 5).map((item, index) => (
                   <Link
                     key={`${item.projectId}-${index}`}
-                    href={`/studio/${item.projectId}`}
+                    href={studioHref(item.projectId)}
                     className="flex items-center justify-between gap-3 rounded-[14px] border border-[var(--line-soft)] px-3 py-2 text-[11.5px] transition hover:border-[var(--line)] hover:bg-[var(--surface-2)]"
                   >
                     <span className="min-w-0">

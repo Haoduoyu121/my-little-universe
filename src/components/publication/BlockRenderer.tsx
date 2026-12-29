@@ -67,6 +67,12 @@ export function resolveBlockStyle(block: ContentBlock, theme: ThemeDefinition): 
   if (typeof bs.fontSize === "number" && bs.fontSize > 0) {
     style["--blk-font-size"] = `${bs.fontSize}px`;
   }
+  if (typeof bs.qaQuestionFontSize === "number" && bs.qaQuestionFontSize > 0) {
+    style["--blk-qa-question-size"] = `${bs.qaQuestionFontSize}px`;
+  }
+  if (typeof bs.qaAnswerFontSize === "number" && bs.qaAnswerFontSize > 0) {
+    style["--blk-qa-answer-size"] = `${bs.qaAnswerFontSize}px`;
+  }
   if (bs.color) {
     style["--pub-heading"] = bs.color;
     style["--pub-ink"] = bs.color;

@@ -270,11 +270,22 @@ function sanitizeBlockStyle(raw: unknown): BlockStyle {
     out.align = source.align as BlockStyle["align"];
   }
   if (typeof source.fontFamily === "string") out.fontFamily = source.fontFamily.slice(0, 120);
-  for (const key of ["fontSize", "borderRadius", "rotate", "padding", "opacity", "columns"] as const) {
+  for (const key of [
+    "fontSize",
+    "qaQuestionFontSize",
+    "qaAnswerFontSize",
+    "borderRadius",
+    "rotate",
+    "padding",
+    "opacity",
+    "columns",
+  ] as const) {
     const value = Number(source[key]);
     if (Number.isFinite(value)) {
       const limits: Record<string, [number, number]> = {
         fontSize: [6, 200],
+        qaQuestionFontSize: [6, 200],
+        qaAnswerFontSize: [6, 200],
         borderRadius: [0, 999],
         rotate: [-180, 180],
         padding: [0, 300],

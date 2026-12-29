@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f0e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232f2823'/%3E%3Cpath d='M32 12l5.2 13.3L52 27l-11 9.6L44.3 52 32 44.2 19.7 52 23 36.6 12 27l14.8-1.7z' fill='%23f1d9a7'/%3E%3C/svg%3E">
   <title>Offline — MY LITTLE UNIVERSE</title>
   <style>
     html, body {
@@ -119,9 +120,22 @@
     <p>作品、图片和字体都保存在这台设备的本地数据库里，不会因为断网而消失。联网后重试即可打开这个页面。</p>
     <div class="actions">
       <button type="button" onclick="window.location.reload()">重试连接</button>
-      <a href="/">回到首页</a>
+      <a id="offline-home-link" href="./">回到首页</a>
     </div>
-    <p class="note">已访问过的工作室页面会由离线缓存保留，可以继续查看和编辑。需要长期保存时，请在 Settings 里定期导出完整备份。</p>
+    <p class="note">工作室与预览的页面外壳已由离线缓存保留，本机作品可以继续查看和编辑。需要长期保存时，请在 Settings 里定期导出完整备份。</p>
   </main>
+  <script>
+    (function () {
+      var controller = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (!controller) return;
+      try {
+        var base = new URL("./", controller.scriptURL).pathname;
+        var link = document.getElementById("offline-home-link");
+        if (link) link.setAttribute("href", base);
+      } catch (error) {
+        // Keep the relative fallback if the controller URL cannot be parsed.
+      }
+    })();
+  </script>
 </body>
 </html>

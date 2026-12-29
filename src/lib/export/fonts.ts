@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { blobToDataUrl } from "@/lib/utils";
 import { userFontFamily } from "@/lib/themes";
+import { withBasePath } from "@/lib/basePath";
 
 interface BuiltinFont {
   family: string;
@@ -34,7 +35,7 @@ function formatForMime(mime: string): string {
 async function loadBuiltinCss(): Promise<string> {
   const rules = await Promise.all(
     BUILTIN_FONTS.map(async (font) => {
-      const response = await fetch(`/fonts/${font.file}`);
+      const response = await fetch(withBasePath(`/fonts/${font.file}`));
       if (!response.ok) throw new Error(`Font ${font.file} is unavailable`);
       const blob = await response.blob();
       const dataUrl = await blobToDataUrl(blob);
