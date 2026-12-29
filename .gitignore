@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.vercel/
+artifacts/
+.test-artifacts/
+playwright-report/
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
