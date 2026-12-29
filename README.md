@@ -44,6 +44,24 @@ npm run lint        # ESLint 检查
 
 ---
 
+## 部署
+
+### Vercel（推荐）
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FHaoduoyu121%2Fmy-little-universe)
+
+1. 用 GitHub 登录 Vercel。
+2. 选择 `Haoduoyu121/my-little-universe`，保持 Next.js 默认构建设置。
+3. 点击 **Deploy**。不需要配置环境变量。
+
+部署后会得到 `https://<project>.vercel.app`。Vercel 默认提供 HTTPS，PWA、Service Worker 和离线缓存都会自动生效。每个访问者的作品、图片与设置仍然只保存在各自浏览器的 IndexedDB 里，不会上传到服务器，也不会在不同设备之间同步。
+
+### GitHub Pages
+
+当前版本包含 `/studio/[projectId]` 与 `/preview/[projectId]` 这两个 Next.js 动态路由，**不能直接原样部署到 GitHub Pages 的纯静态托管**。如果必须使用 GitHub Pages，需要先改成静态导出 + 客户端路由，再适配 `basePath`、PWA manifest 与 Service Worker 路径。
+
+---
+
 ## 已实现的功能
 
 ### 六种创作入口
