@@ -37,6 +37,11 @@ export function Modal({
 }: ModalProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -46,7 +51,7 @@ export function Modal({
       if (modalStack[modalStack.length - 1] !== modalId) return;
       if (event.key === "Escape") {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
       }
       if (event.key === "Tab") {
         const root = panelRef.current;
@@ -72,6 +77,9 @@ export function Modal({
     const timer = window.setTimeout(() => {
       const root = panelRef.current;
       if (!root) return;
+      // Re-renders caused by typing or saving must never pull focus away from
+      // a field the user is already editing.
+      if (document.activeElement && root.contains(document.activeElement)) return;
       const preferred = root.querySelector<HTMLElement>("[data-autofocus]");
       const first = root.querySelector<HTMLElement>(
         'button:not([disabled]), [href], input:not([type="hidden"]), select, textarea',
@@ -85,7 +93,7 @@ export function Modal({
       const index = modalStack.lastIndexOf(modalId);
       if (index >= 0) modalStack.splice(index, 1);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   if (typeof document === "undefined") return null;
