@@ -1446,7 +1446,7 @@ export function StudioEditor({ projectId }: { projectId: string }) {
       </div>
 
       {/* Mobile bottom toolbar --------------------------------------------- */}
-      <nav className="studio-mobile-bar shrink-0 border-t border-[var(--line-soft)] bg-[var(--surface)] px-2 pb-[max(6px,env(safe-area-inset-bottom))] pt-1.5 lg:hidden">
+      <nav className="studio-mobile-bar shrink-0 border-t border-[var(--line-soft)] bg-[var(--surface)] px-2 pt-1.5 lg:hidden">
         <div className="grid grid-cols-5 gap-1">
           <button
             type="button"

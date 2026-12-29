@@ -108,8 +108,8 @@ export function TimelineToolsDialog({
         </>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <section>
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+        <section className="min-w-0">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
               <p className="label mb-1">ANNIVERSARIES</p>
@@ -145,7 +145,7 @@ export function TimelineToolsDialog({
           )}
         </section>
 
-        <section className="space-y-4">
+        <section className="min-w-0 space-y-4">
           <div className="rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-2)] p-4">
             <p className="label mb-1">TIMELINE</p>
             <h3 className="font-display text-[23px] font-semibold">我们的时间线</h3>
@@ -204,19 +204,21 @@ function AnniversaryRow({
   const days = daysTogether(item.date);
   const next = nextAnniversary(item.date);
   return (
-    <div className="rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface)] p-3">
+    <div className="min-w-0 rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface)] p-3">
       <div className="flex items-start gap-2">
-        <input
-          className="input input-sm w-11 shrink-0 px-1 text-center"
-          value={item.icon ?? "✦"}
-          onChange={(event) => onChange({ icon: event.target.value.slice(0, 2) })}
-          aria-label="纪念日图标"
-          maxLength={2}
-        />
+        <div className="w-11 shrink-0">
+          <input
+            className="input input-sm w-full px-1 text-center"
+            value={item.icon ?? "✦"}
+            onChange={(event) => onChange({ icon: event.target.value.slice(0, 2) })}
+            aria-label="纪念日图标"
+            maxLength={2}
+          />
+        </div>
         <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="grid gap-1.5 sm:grid-cols-[1.1fr_0.9fr]">
+          <div className="grid min-w-0 gap-1.5 sm:grid-cols-[1.1fr_0.9fr]">
             <input
-              className="input input-sm font-medium"
+              className="input input-sm min-w-0 font-medium"
               value={item.label}
               onChange={(event) => onChange({ label: event.target.value })}
               placeholder="纪念日名称"
@@ -224,7 +226,7 @@ function AnniversaryRow({
             />
             <input
               type="date"
-              className="input input-sm"
+              className="input input-sm min-w-0"
               value={item.date}
               onChange={(event) => onChange({ date: event.target.value })}
               aria-label="纪念日日期"
@@ -240,7 +242,7 @@ function AnniversaryRow({
               : ""}
           </p>
         </div>
-        <IconButton label="删除纪念日" className="h-8 w-8 hover:text-[var(--danger)]" onClick={onRemove}>
+        <IconButton label="删除纪念日" className="h-8 w-8 shrink-0 hover:text-[var(--danger)]" onClick={onRemove}>
           <Trash2 className="h-3.5 w-3.5" />
         </IconButton>
       </div>

@@ -709,7 +709,9 @@ button {
   color: var(--muted);
 }
 .modal-body {
+  min-width: 0;
   padding: 8px 24px 20px;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -2895,6 +2897,8 @@ button {
 }
 .studio-mobile-bar {
   display: none;
+  /* Keep the mobile editor dock visibly above the home indicator / bottom edge. */
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
 }
 @media (max-width: 1023px) {
   .studio-mobile-bar {
