@@ -2897,12 +2897,31 @@ button {
 }
 .studio-mobile-bar {
   display: none;
-  /* Keep the mobile editor dock visibly above the home indicator / bottom edge. */
-  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  width: min(calc(100vw - 24px), 430px);
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow:
+    0 22px 44px -22px rgba(40, 24, 12, 0.55),
+    0 6px 16px -10px rgba(40, 24, 12, 0.22);
+  transform: translateX(-50%);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 @media (max-width: 1023px) {
   .studio-mobile-bar {
     display: block;
+  }
+  .editor-canvas {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   }
 }
 .mobile-dock-btn {
